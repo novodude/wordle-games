@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordle Solver / Practice</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="screen-start" class="screen active">
+    <div class="start-card">
+      <h1>Wordle Tool</h1>
+      <button id="btn-start-solver"><i class="ri-brain-line"></i> Solver</button>
+      <button id="btn-start-practice"><i class="ri-gamepad-line"></i> Practice</button>
+      <button id="btn-start-speedrun"><i class="ri-flashlight-line"></i> Challenge Mode</button>
+    </div>
+  </section>
+  <section id="screen-game" class="screen">
+    <div id="drawer-backdrop"></div>
+    <aside id="drawer">
+      <button id="close-drawer" style="display: none; margin-bottom: 8px;"><i class="ri-close-line"></i> Close</button>
+      <h3>Menu</h3>
+      
+      <button id="btn-switch-mode"><i class="ri-refresh-line"></i> Switch Mode</button>
+      
+      <div class="menu-section">
+        <h4>Difficulty</h4>
+        <div class="difficulty-buttons">
+          <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+          <button class="difficulty-btn active" data-difficulty="hard">Hard</button>
+        </div>
+      </div>
+      
+      <div class="menu-section" id="solver-suggestions">
+        <h4>Suggestions</h4>
+        <div id="suggestions"></div>
+        <button id="btn-refresh-solver">
+          <i class="ri-lightbulb-line"></i> Refresh Suggestions
+        </button>
+      </div>
+    </aside>
+    <main id="game">
+      <button id="menu-btn"><i class="ri-menu-line"></i></button>
+      <div id="mode-indicator"></div>
+      <div id="speedrun-info" style="display: none;"></div>
+      <div id="grid"></div>
+      <div id="keyboard"></div>
+    </main>
+  </section>
+  <section id="screen-end" class="screen">
+    <div class="end-card">
+      <h2 id="end-word"></h2>
+      <div id="end-grid"></div>
+      <div class="end-actions">
+        <button id="btn-restart">Play Again</button>
+        <button id="btn-change-mode">Change Mode</button>
+      </div>
+    </div>
+  </section>
+</div>
+<input id="mobile-input" type="text" maxlength="1" autocomplete="off" />
+
+<script src="script.js"></script>
+</body>
+</html>
